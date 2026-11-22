@@ -59,7 +59,14 @@ function moveSnake() {
         y: snake[0].y + direction.y,
     };
     snake.unshift(newHead); // add the new head to the front
-    snake.pop();
+    
+    if (newHead.x === food.x && newHead.y === food.y) {
+        score++;
+        scoreE1.textContent = score;
+        placeFood();
+    } else(
+        snake.pop();
+    )
 }
 
 // Functions for Food
@@ -84,6 +91,7 @@ function drawFood() {
 function gameLoop() {
     moveSnake();
     drawBoard();
+    drawFood();
     drawSnake();
 }
 

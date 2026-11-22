@@ -4,10 +4,16 @@ const ctx = canvas.getContext("2d");
 const TILE_SIZE = 20;
 const TILE_COUNT = canvas.width / TILE_SIZE; // 20 tiles across
 
-// The plan
+// The snake: plan
 // 1. Store the snake as a list of tile positions.
 // 2. Draw each segment.
 // 3. Every 150ms, move the snake one tile and redraw everything
+
+// Arrow key controls and food: plan
+// 1. Listen for arrow key presses and change direction.
+// 2. Stop the snake from reversing into itself.
+// 3. Place food at random tile, draw it, and grow the snake when it's eaten
+// 4. Update the score.
 
 let snake = [
     { x: 10, y: 10 },
@@ -18,7 +24,13 @@ let snake = [
 // which way the snake moves each step: 1 = right, 0 = no vertical movement
 let direction = { x: 1, y: 0 };
 
+// position of food
+let food = { x: 5, y: 5 };
+let score = 0;
 
+const scoreE1 = document.querySelector("#score");
+
+// Function for board
 function drawBoard() {
     for (let row = 0; row < TILE_COUNT; row++) {
         for (let col = 0; col < TILE_COUNT; col++) {
@@ -28,6 +40,7 @@ function drawBoard() {
     }
 }
 
+// Functions for snake
 function drawSnake() {
     ctx.fillStyle = "#2f5be7";
     snake.forEach((segment) => {
@@ -48,6 +61,25 @@ function moveSnake() {
     snake.unshift(newHead); // add the new head to the front
     snake.pop();
 }
+
+// Functions for Food
+function placeFood () {
+    food = {
+        x: Math.floor(Math.random() * TILE_COUNT),
+        y: Math.floor(Math.random() * TILE_COUNT),
+    };
+}
+
+function drawFood() {
+    ctx.fillStyle = "#e63946";
+    ctx.fillRect(
+        food.x * TILE_SIZE,
+        food.y * TILE_SIZE,
+        TILE_SIZE - 1,
+        TILE_SIZE - 1
+    );
+}
+
 
 function gameLoop() {
     moveSnake();

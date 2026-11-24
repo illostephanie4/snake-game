@@ -15,6 +15,13 @@ const TILE_COUNT = canvas.width / TILE_SIZE; // 20 tiles across
 // 3. Place food at random tile, draw it, and grow the snake when it's eaten
 // 4. Update the score.
 
+// Walls, self-collision, game over, and restart
+// the plan
+// 1. Add a gameOver flag that tracks whether the game has ended
+// 2. Check each new head position for a wall or self-collision
+// 3. Show a "Game over" message
+// 4. LEt the player restart with space or Enter.
+
 let snake = [
     { x: 10, y: 10 },
     { x: 9, y: 10 },
@@ -28,7 +35,10 @@ let direction = { x: 1, y: 0 };
 let food = { x: 5, y: 5 };
 let score = 0;
 
-const scoreE1 = document.querySelector("#score");
+// Game over variable
+let gameOver = false;
+
+const scoreEl = document.querySelector("#score");
 
 // Function for board
 function drawBoard() {
@@ -53,20 +63,42 @@ function drawSnake() {
     });
 }
 
+// Collision Check Functions
+
+function hitsWall(head) {
+    return (
+        head.x < 0 ||
+        head.x >= TILE_COUNT ||
+        head.y < 0 ||
+        head.y >= TILE_COUNT
+    );
+}
+
+function hitsSelf(head) {
+    return snake.some((segment) => segment.x === head.x && segment.y === head.y);
+}
+
+// move snake function
 function moveSnake() {
     const newHead = {
         x: snake[0].x + direction.x,
         y: snake[0].y + direction.y,
     };
+
+    if (hitsWall(newHead) || hitsSelf(newHead)) {
+        gameOver = true;
+        return;
+    }
+    
     snake.unshift(newHead); // add the new head to the front
     
     if (newHead.x === food.x && newHead.y === food.y) {
         score++;
-        scoreE1.textContent = score;
+        scoreEl.textContent = score;
         placeFood();
-    } else(
+    } else{
         snake.pop();
-    )
+    }
 }
 
 // Functions for Food

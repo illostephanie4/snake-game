@@ -18,3 +18,9 @@ canvas {
     border-radius: 8px;
     max-width: 100%;
 }
+
+select {
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+}

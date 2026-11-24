@@ -133,6 +133,20 @@ function drawGameOver() {
     ctx.fillText("Press Space to restart", canvas.width / 2, canvas.height / 2 + 25);
 }
 
+// Restart Function
+function resetGame() {
+    snake = [
+        { x: 10, y:10 },
+        { x: 9, y:10 },
+        { x: 8, y:10 },
+    ];
+    direction = { x: 1, y: 0 };
+    score = 0;
+    scoreEl.textContent = score;
+    gameOver = false;
+    placeFood();
+}
+
 function gameLoop() {
     if (gameOver) return;
 
@@ -150,6 +164,10 @@ drawFood();
 drawSnake();
 
 document.addEventListener("keydown", (event) => {
+    if (gameOver && (event.key === " " || event.key === "Enter")) {
+        resetGame();
+        return;
+    }
     switch (event.key) {
         case "ArrowUp":
             if (direction.y !==1) direction = { x: 0, y: -1 };

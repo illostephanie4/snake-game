@@ -44,6 +44,13 @@ let score = 0;
 // Game over variable
 let gameOver = false;
 
+// High Score variables
+const HIGH_SCORE_KEY = "snakeHighScore";
+const highScoreEl = document.querySelector("#high-score");
+
+let highScore = Number(localStorage.getItem(HIGH_SCORE_KEY)) || 0;
+highScoreEl.textContent = highScore;
+
 const scoreEl = document.querySelector("#score");
 
 // Function for board

@@ -22,6 +22,12 @@ const TILE_COUNT = canvas.width / TILE_SIZE; // 20 tiles across
 // 3. Show a "Game over" message
 // 4. LEt the player restart with space or Enter.
 
+// High score and difficulty selector
+// the plan
+// 1. Add a high score display to the page.
+// 2. Save the high score in localStorage so it survives a refresh
+// 3. Add a difficulty dropdown that changes the snake's speed
+
 let snake = [
     { x: 10, y: 10 },
     { x: 9, y: 10 },

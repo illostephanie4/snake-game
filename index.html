@@ -9,7 +9,13 @@
     <body>
         <main class="game">
             <h1>Snake</h1>
-            <p>Score: <span id="score">0</span></p>
+            <p>Score: <span id="score">0</span> | High Score: <span id="high-score"></span></p>
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty">
+                <option value="200">Easy</option>
+                <option value="150" selected>Medium</option>
+                <option value="90">Hard</option>
+            </select>
             <canvas id="board" width="400" height="400"></canvas>
         </main>
         <script src="js/game.js"></script>

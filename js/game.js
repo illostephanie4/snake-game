@@ -119,12 +119,29 @@ function drawFood() {
     );
 }
 
+// Game over message and loop
+function drawGameOver() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "bold 32px system-ui, sans-serif";
+    ctx.fillText("Game Over", canvas.width / 2, canvas.height / 2 - 10);
+
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.fillText("Press Space to restart", canvas.width / 2, canvas.height / 2 + 25);
+}
 
 function gameLoop() {
+    if (gameOver) return;
+
     moveSnake();
     drawBoard();
     drawFood();
     drawSnake();
+
+    if (gameOver) drawGameOver();
 }
 
 

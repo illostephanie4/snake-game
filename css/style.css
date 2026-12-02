@@ -1,12 +1,23 @@
+/* Dark mode rules */
 body {
+    --bg: #f4f6fb;
+    --text: #1f2937;
+    --border: #1f2937;
+
     margin: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: system-ui, sans-serif;
-    background: #f4f6fb;
-    color: #1f2937;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.dark {
+    --bg: #111827;
+    --text: #f3f4f6;
+    --border: #6b7280;
 }
 
 .game {
@@ -14,7 +25,7 @@ body {
 }
 
 canvas {
-    border: 3px solid #1f2937;
+    border: 3px solid var(--border);
     border-radius: 8px;
     max-width: 100%;
 }
@@ -23,4 +34,11 @@ select {
     margin-bottom: 0.75rem;
     padding: 0.3rem 0.5rem;
     font: inherit;
+}
+
+#theme-toggle {
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    font: inherit;
+    cursor: pointer;
 }

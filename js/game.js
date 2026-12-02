@@ -28,6 +28,13 @@ const TILE_COUNT = canvas.width / TILE_SIZE; // 20 tiles across
 // 2. Save the high score in localStorage so it survives a refresh
 // 3. Add a difficulty dropdown that changes the snake's speed
 
+// Dark mode that remembers your choice
+// the plan
+// 1. Move the page colours into CSS variables.
+// 2. Add a dark theme that applies when <body> has a dark class.
+// 3. Add a toggle button.
+// 4. Save the choice in localStorage and restore it on load.
+
 let snake = [
     { x: 10, y: 10 },
     { x: 9, y: 10 },
@@ -219,6 +226,24 @@ function startLoop() {
 difficultySelect.addEventListener("change", () => {
     startLoop();
     difficultySelect.getBoundingClientRect();
+});
+
+// Implementing dark mode
+const THEME_KEY = "snakeTheme";
+const themeToggle = document.querySelector("#theme-toggle");
+
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeToggle.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+themeToggle.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    applyTheme(newTheme);
+    localStorage.setItem(THEME_KEY, newTheme);
+    themeToggle.blur();
 });
 
 startLoop();

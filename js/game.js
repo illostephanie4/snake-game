@@ -207,4 +207,18 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-setInterval(gameLoop, 150);
+// Adding difficulty Selector
+const difficultySelect = document.querySelector("#difficulty");
+let loopTimer = null;
+
+function startLoop() {
+    clearInterval(loopTimer);
+    loopTimer = setInterval(gameLoop, Number(difficultySelect.value));
+}
+
+difficultySelect.addEventListener("change", () => {
+    startLoop();
+    difficultySelect.getBoundingClientRect();
+});
+
+startLoop();

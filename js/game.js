@@ -91,6 +91,15 @@ function hitsSelf(head) {
     return snake.some((segment) => segment.x === head.x && segment.y === head.y);
 }
 
+// function for updating High score
+function updateHighScore() {
+    if (score > highScore) {
+        highScore = score;
+        highScoreEl.textContent = highScore;
+        localStorage.setItem(HIGH_SCORE_KEY, highScore);
+    }
+}
+
 // move snake function
 function moveSnake() {
     const newHead = {
@@ -108,6 +117,7 @@ function moveSnake() {
     if (newHead.x === food.x && newHead.y === food.y) {
         score++;
         scoreEl.textContent = score;
+        updateHighScore();
         placeFood();
     } else{
         snake.pop();

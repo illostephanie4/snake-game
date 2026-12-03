@@ -11,10 +11,23 @@ import {
 let countdownTimer = null;
 
 function placeFood() {
-    state.food = {
-        x: Math.floor(Math.random() * TILE_COUNT),
-        y: Math.floor(Math.random() * TILE_COUNT),
-    };
+    // Step 1: collect every tile that is NOT occupied by the snake
+    const freeTiles = [];
+
+    for (let x = 0; x < TILE_COUNT; x++) {
+        for (let y = 0; y < TILE_COUNT; y++) {
+            const occupied = state.snake.some(
+                (segment) => segment.x === x && segment.y === y
+            );
+            if (!occupied) {
+                freeTiles.push({ x, y });
+            }
+        }
+    }
+
+    // Step 2: pick one free tile at random
+    const randomIndex = Math.floor(Math.random() * freeTiles.length);
+    state.food = freeTiles[randomIndex];
 }
 
 function hitsWall(head) {

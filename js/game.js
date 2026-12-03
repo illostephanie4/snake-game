@@ -35,6 +35,13 @@ const TILE_COUNT = canvas.width / TILE_SIZE; // 20 tiles across
 // 3. Add a toggle button.
 // 4. Save the choice in localStorage and restore it on load.
 
+// Countdown screen
+// The plan
+// 1. Add a countdown variable that holds 3, 2, 1, then 0 (0 means "go")
+// 2. Draw the number over the board.
+// 3. Make the game loop do nothing until the countdown reaches 0.
+// 4. Run the countdown on page load and after every restart.
+
 let snake = [
     { x: 10, y: 10 },
     { x: 9, y: 10 },
@@ -50,6 +57,10 @@ let score = 0;
 
 // Game over variable
 let gameOver = false;
+
+// Countdown variables
+let countdown = 0;
+let countdownTimer = null;
 
 // High Score variables
 const HIGH_SCORE_KEY = "snakeHighScore";
@@ -175,10 +186,43 @@ function resetGame() {
     scoreEl.textContent = score;
     gameOver = false;
     placeFood();
+    startCountdown();
+}
+
+function drawCountdown() {
+    drawBoard();
+    drawFood();
+    drawSnake();
+
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 96px system-ui, sans-serif";
+    ctx.fillText(countdown, canvas.width / 2, canvas.height / 2);
+    ctx.restore();
+}
+
+function startCountdown() {
+    clearInterval(countdownTimer);
+    countdown = 3;
+    drawCountdown();
+
+    countdownTimer = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+            drawCountdown();
+        } else {
+            clearInterval(countdownTimer);
+        }
+    }, 1000);
 }
 
 function gameLoop() {
-    if (gameOver) return;
+    if (gameOver || countdown > 0) return;
 
     moveSnake();
     drawBoard();
@@ -188,10 +232,6 @@ function gameLoop() {
     if (gameOver) drawGameOver();
 }
 
-
-drawBoard();
-drawFood();
-drawSnake();
 
 document.addEventListener("keydown", (event) => {
     if (gameOver && (event.key === " " || event.key === "Enter")) {
@@ -246,4 +286,5 @@ themeToggle.addEventListener("click", () => {
     themeToggle.blur();
 });
 
+startCountdown();
 startLoop();
